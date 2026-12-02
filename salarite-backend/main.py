@@ -116,3 +116,10 @@ def delete_task(task_id: int):
     return {
         "message": "Deleted"
     }
+
+@app.get("/")
+def home():
+    return {
+        "status": "Running",
+        "project": "Salarite Virtual HR ATS"
+    }
