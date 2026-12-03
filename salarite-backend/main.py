@@ -27,14 +27,16 @@ def get_db():
     finally:
         db.close()
 
-
 @app.get("/tasks")
 def get_tasks():
 
     db = SessionLocal()
 
-    return db.query(Task).all()
+    try:
+        return db.query(Task).all()
 
+    finally:
+        db.close()
 
 @app.post("/tasks")
 def create_task(task: TaskCreate):
